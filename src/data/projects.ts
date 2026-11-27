@@ -92,7 +92,73 @@ import n8nImg6 from "../assets/images/n8n/n6.png";
 import n8nImg7 from "../assets/images/n8n/n7.png";
 import n8nImg8 from "../assets/images/n8n/n8.png";
 
+import jarvisCover from "../assets/images/jarvis/jarvis.png";
+import jarvisImg1 from "../assets/images/jarvis/jarvis1.png";
+import jarvisImg2 from "../assets/images/jarvis/jarvis2.png";
+import jarvisImg3 from "../assets/images/jarvis/jarvis3.png";
+import jarvisImg4 from "../assets/images/jarvis/jarvis4.png";
+
 export const projects = [
+  {
+    slug: "jarvis-ai-assistant",
+    title: "Jarvis — Personal AI Assistant",
+    shortDescription:
+      "A personal AI assistant in a chat that knows your goals and notes, works with Google Calendar, Google Tasks and Trello, asks before changing anything, and writes morning, evening and weekly briefings on its own — React + TypeScript frontend, NestJS + PostgreSQL + Redis API with a Claude-powered agent loop.",
+    fullDescription:
+      "A multi-user personal assistant built end-to-end, from a NestJS API with an LLM agent loop to a React SPA designed in Figma. Users sign in with Google and talk to the assistant in a chat with streamed replies. The assistant reads the user's Google Calendar, Google Tasks and Trello boards, and proposes changes through 14 tools (create, update and delete events and tasks; create, update, archive and comment on Trello cards); every changing call becomes a confirmation card in the chat with Confirm, Edit and Cancel, runs only after the user's click, and can be undone afterwards. It knows the user through a profile, a goal hierarchy (goal → project → task) and categorized memory notes, all fed into the system prompt. On its own schedule it writes a morning briefing, an evening check-in and a weekly review at each user's local time and in their language, marked as unread until opened. The Today page combines the calendar with free slots, priorities from Google Tasks, Trello and goals that can be ticked done in place, and assistant notes; the Goals page shows progress rings with nested projects and tasks; the Memory & Settings page covers profile, notes, connections, notification times, and full data export and account deletion. The chat supports search by message text, renaming and pinning conversations, and markdown replies. The app is available in five languages (English, Ukrainian, Russian, Polish, Spanish), has system, light and dark themes, works on phones, and has a public privacy policy. On the backend, a NestJS API organized as modules-per-domain (auth, users, chat, agent, llm, memory, google, trello, scheduler, account) runs the agent loop model → tool call → result → model and streams it to the browser over Server-Sent Events. Tools are declared once with a zod schema that produces both the JSON Schema for the model and the runtime validation, and the user id always comes from the session, never from model arguments; content returned by tools is treated as data, not instructions. The model provider sits behind an interface: Anthropic Claude by default, or any OpenRouter model, with the conversation history kept in one canonical format so a chat survives a provider switch. Briefings run on BullMQ with one delayed job per user and briefing kind, re-planned when settings or the time zone change, while a unique run row in Postgres guarantees each briefing is sent at most once even with duplicated jobs. Google sign-in runs on the backend with offline access and PKCE, Google and Trello tokens are encrypted with AES-256-GCM, and the session is a JWT in an httpOnly cookie. Persistence is handled by TypeORM on PostgreSQL with migrations, and the API is covered by Vitest unit and end-to-end tests that use scripted model and service stand-ins. The app is deployed for free as a single Docker service on Render that serves both the API and the built SPA from one origin, with Postgres on Neon and Redis on Render Key Value.",
+    cover: jarvisCover,
+    media: [
+      { type: "image", src: jarvisImg1, alt: "" },
+      { type: "image", src: jarvisImg2, alt: "" },
+      { type: "image", src: jarvisImg3, alt: "" },
+      { type: "image", src: jarvisImg4, alt: "" },
+      { type: "video", src: "https://www.loom.com/share/ec59ae4c7b174f269828d17230815a1f", provider: "loom" },
+    ],
+    stack: {
+      frontend: [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "MUI",
+        "Tailwind CSS",
+        "TanStack Query",
+        "Redux Toolkit",
+        "React Router",
+        "React Hook Form & Yup",
+        "i18next (5 languages)",
+        "Framer Motion",
+        "react-markdown",
+        "Axios",
+      ],
+      backend: [
+        "NestJS",
+        "TypeScript",
+        "TypeORM",
+        "PostgreSQL (Neon)",
+        "BullMQ & Redis",
+        "Anthropic Claude API (tool use)",
+        "OpenRouter",
+        "Google Calendar & Tasks APIs",
+        "Trello REST API",
+        "Server-Sent Events (streaming)",
+        "Google OAuth2 (PKCE, offline access)",
+        "JWT (httpOnly cookie)",
+        "AES-256-GCM token encryption",
+        "zod",
+        "Vitest",
+        "Docker",
+        "Render",
+      ],
+    },
+    role: "Full-Stack Developer (solo)",
+    demoUrl: "https://jarvis-1yxa.onrender.com/",
+    repoUrl: {
+      frontend: "https://github.com/cebanoleksandr/jarvis-fe",
+      backend: "https://github.com/cebanoleksandr/jarvis-be",
+    },
+    year: 2026,
+    featured: false,
+  },
     {
     slug: "flow-workflow-automation",
     title: "Flow — Workflow Automation Platform",
